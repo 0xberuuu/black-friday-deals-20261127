@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Real Black Friday Deals, Checked 27 Nov 2026</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals checked on 27 November 2026 at Amazon, Best Buy, Walmart, Target and Samsung, with an honest verdict on each one.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <h1>Bargain <span class="beacon">Beacon</span></h1>
+  <p>Real Black Friday deals, found and price-checked by hand on Friday 27 November 2026. Every card shows the store, the sale price, the usual price, the saving, when it was checked, where it was read — and an honest verdict on whether it is really a deal.</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-deals">–</b><span>deals checked</span></div>
+    <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+    <div class="stat"><b id="stat-best">–</b><span>biggest discount</span></div>
+    <div class="stat"><b id="stat-saved">–</b><span>total savings on this page</span></div>
+  </div>
+</header>
+
+<section class="compare" aria-label="Same product at two stores">
+  <h2>Same product, two stores</h2>
+  <p>Three products we found at more than one store, priced side by side so you can pick the cheaper checkout.</p>
+  <div id="compare-strip"></div>
+</section>
+
+<div class="controls">
+  <label>Search deals
+    <input id="search" type="search" placeholder="Try “sony” or “vacuum”" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="category"></select>
+  </label>
+  <label>Store
+    <select id="store"></select>
+  </label>
+  <label>At least this much off
+    <select id="min-discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="discount">Biggest discount</option>
+      <option value="price">Lowest price</option>
+      <option value="savings">Biggest saving ($)</option>
+    </select>
+  </label>
+</div>
+
+<p id="result-count" role="status"></p>
+<main class="grid" id="deal-grid"></main>
+<p id="no-results" hidden>No deals match those filters. Clear the search or lower the discount bar.</p>
+
+<footer>
+  <p id="checked-line"></p>
+  <p>How to read a verdict: <b>New low</b> means the lowest price ever tracked for that product. <b>Strong price</b> means a deep cut worth acting on. <b>Routine sale</b> means a real cut, but a modest one, or a price seen before — check it against what you would pay anyway. “Was” prices are the stores’ own usual prices as shown in the sources named on each card.</p>
+  <p>Bargain Beacon is an independent deal board built for Black Friday 2026. Store names belong to their owners; links go to each store’s own search page for the product.</p>
+</footer>
+</body>
+</html>
