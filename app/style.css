@@ -178,6 +178,22 @@ a { color: var(--amber-soft); }
 .note { margin: 0; font-size: 0.92rem; }
 .meta { margin: 0; font-size: 0.8rem; color: var(--muted); }
 
+.verdict-why {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: 0.88rem;
+}
+
+.verdict-why summary {
+  cursor: pointer;
+  color: var(--amber-soft);
+  font-weight: 600;
+}
+
+.verdict-why summary:hover { color: var(--amber); }
+.verdict-why p { margin: 6px 0 0; }
+.verdict-why .why-meta { color: var(--muted); font-size: 0.82rem; }
+
 .buy {
   margin-top: auto;
   display: inline-block;

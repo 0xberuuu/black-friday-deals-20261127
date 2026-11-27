@@ -70,6 +70,28 @@ function verdictBadge(deal) {
   return badge;
 }
 
+// "27 Nov 2026, 09:45 UTC" from an ISO timestamp like 2026-11-27T09:45:00Z.
+function formatChecked(iso) {
+  const d = new Date(iso);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const pad = (n) => String(n).padStart(2, "0");
+  return d.getUTCDate() + " " + months[d.getUTCMonth()] + " " + d.getUTCFullYear() +
+    ", " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC";
+}
+
+// The evidence behind the verdict, in plain words: what the price actually
+// does compared with the usual price, and why that earns this verdict.
+function verdictEvidence(deal) {
+  const cut = money(savedOf(deal)) + " off (" + discountOf(deal) + "%) from the usual " + money(deal.was);
+  if (deal.verdict === "new-low") {
+    return "New low: " + money(deal.price) + " is the lowest price ever tracked for this product — " + cut + ". " + deal.note;
+  }
+  if (deal.verdict === "strong") {
+    return "Strong price: a deep cut worth acting on — " + cut + ". " + deal.note;
+  }
+  return "Routine sale: a real cut, but modest or seen before — " + cut + ". " + deal.note;
+}
+
 function dealCard(deal) {
   const card = document.createElement("article");
   card.className = "card";
@@ -108,6 +130,17 @@ function dealCard(deal) {
   meta.className = "meta";
   meta.textContent = "Checked 27 Nov 2026, 09:45 UTC · " + deal.source;
 
+  const why = document.createElement("details");
+  why.className = "verdict-why";
+  const whySummary = document.createElement("summary");
+  whySummary.textContent = "Why this verdict";
+  const whyEvidence = document.createElement("p");
+  whyEvidence.textContent = verdictEvidence(deal);
+  const whyMeta = document.createElement("p");
+  whyMeta.className = "why-meta";
+  whyMeta.textContent = "Checked " + formatChecked(deal.checked) + " · Source: " + deal.source;
+  why.append(whySummary, whyEvidence, whyMeta);
+
   const link = document.createElement("a");
   link.className = "buy";
   link.href = deal.url;
@@ -115,7 +148,7 @@ function dealCard(deal) {
   link.rel = "noopener";
   link.textContent = "View at " + deal.store + " ↗";
 
-  card.append(head, title, prices, note, meta, link);
+  card.append(head, title, prices, note, meta, why, link);
   return card;
 }
 
